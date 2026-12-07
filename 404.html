@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>页面不存在 | 論語XYZ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 404 页本身不应被收录. 注意: 不要加 canonical, 不要加自动跳转 -->
+  <meta name="robots" content="noindex, follow" />
+
+  <link rel="icon" href="/favicon-v2.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- 所有资源必须是以 / 开头的绝对路径. 因为 404 页会出现在任意深度的地址下 -->
+  <link rel="stylesheet" href="/v2/analects.css" />
+
+  <style>
+    /* 颜色全部取自 analects.css 的变量. 深色模式会自动跟随 */
+    .nf-wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 8px 16px 24px;
+      text-align: center;
+    }
+
+    .nf-code {
+      margin: 0;
+      font-family: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+      font-size: clamp(88px, 22vw, 168px);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: var(--light-gray, #a0aec0);
+      opacity: 0.45;
+      user-select: none;
+    }
+
+    .nf-title {
+      margin: 6px 0 12px;
+      font-family: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+      font-size: clamp(24px, 4vw, 30px);
+      font-weight: 700;
+      color: var(--primary, #2d3748);
+    }
+
+    .nf-desc {
+      max-width: 32em;
+      margin: 0 auto;
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--gray, #718096);
+    }
+
+    .nf-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .nf-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 999px;
+      background: var(--card-bg, #fafafa);
+      box-shadow: var(--shadow, 0 1px 3px rgba(0, 0, 0, .1));
+      color: var(--primary, #2d3748);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color .15s ease, color .15s ease;
+    }
+
+    .nf-btn:hover {
+      border-color: var(--blue, #3182ce);
+      color: var(--blue, #3182ce);
+    }
+
+    .nf-btn:focus-visible {
+      outline: 2px solid var(--blue, #3182ce);
+      outline-offset: 2px;
+    }
+
+    .nf-btn.primary {
+      border-color: var(--blue, #3182ce);
+      color: var(--blue, #3182ce);
+    }
+
+    .nf-quote {
+      margin: 44px auto 0;
+      padding-top: 20px;
+      max-width: 28em;
+      border-top: 1px solid var(--border, #e2e8f0);
+      font-family: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--gray, #718096);
+    }
+
+    .nf-quote cite {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
+      font-style: normal;
+      color: var(--light-gray, #a0aec0);
+    }
+
+    @media (max-width: 520px) {
+      .nf-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .nf-btn {
+        width: 100%;
+        padding: 10px;
+        font-size: 13px;
+      }
+      .nf-btn.primary {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
+</head>
+
+<body class="page-with-sticky-header page-fixed-nav text-gray-800 antialiased">
+
+  <header id="global-header-wrapper">
+    <div class="global-header-inner">
+      <div class="header-left-area">
+        <a class="header-brand" href="/">論語XYZ</a>
+        <span class="header-welcome-message" aria-live="polite"></span>
+      </div>
+
+      <nav class="header-center-nav" aria-label="站点导航">
+        <a class="header-anchor" href="/chapters/index.html">论语二十篇</a>
+        <a class="header-anchor" href="/people/index.html">论语人物</a>
+        <a class="header-anchor" href="/topics/index.html">论语主题</a>
+        <a class="header-anchor" href="/idioms/index.html">论语成语</a>
+        <a class="header-anchor" href="/advanced-search.html">论语搜索</a>
+      </nav>
+
+      <div class="header-right-area">
+        <div class="header-skeleton avatar" aria-hidden="true"></div>
+        <noscript><a class="header-login-btn" href="/login.html">登录 / 注册</a></noscript>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-container">
+    <main class="nf-wrap">
+      <p class="nf-code" aria-hidden="true">404</p>
+      <h1 class="nf-title">页面不存在</h1>
+      <p class="nf-desc">
+        你访问的地址没有对应的页面，可能是链接已变更，或地址输入有误。可以从下面的入口继续阅读《论语》。
+      </p>
+
+      <nav class="nf-actions" aria-label="继续浏览">
+        <a class="nf-btn primary" href="/chapters/index.html">从篇目开始阅读</a>
+        <a class="nf-btn" href="/people/index.html">人物索引</a>
+        <a class="nf-btn" href="/topics/index.html">主题索引</a>
+        <a class="nf-btn" href="/idioms/index.html">成语索引</a>
+        <a class="nf-btn" href="/advanced-search.html">论语搜索</a>
+        <a class="nf-btn" href="/">返回首页</a>
+      </nav>
+
+      <blockquote class="nf-quote">
+        子曰：「知之为知之，不知为不知，是知也。」
+        <cite>《论语·为政》</cite>
+      </blockquote>
+    </main>
+
+    <footer class="mt-10 md:mt-12 pt-10 border-t border-gray-200">
+      <div class="text-center text-sm text-gray-500 max-w-3xl mx-auto px-4">
+        <p>&copy; <span id="year"></span> 论语XYZ. Made with ❤️ by <a href="https://lehua.li" class="text-blue-600 hover:underline">lehua.li</a></p>
+      </div>
+    </footer>
+  </div>
+
+  <div id="analects-global-widget-container"></div>
+
+  <!-- 与其他页面一致的站点 bundle. 用于渲染页头的登录状态 -->
+  <script type="module" src="/v2/analects.js"></script>
+  <script type="module">
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    (async () => {
+      try {
+        const sdk = new AnalectsSDK({
+          supabaseUrl: 'https://btqbtibvevglwcpiewyu.supabase.co',
+          supabaseKey: 'sb_publishable_Kl_dygwfqk0Uey1G-0rj3A_4sbCgnet'
+        });
+        await sdk.init();
+        sdk.renderGlobalHeader();
+      } catch (e) {
+        console.error('AnalectsSDK failed to initialize.', e);
+      }
+    })();
+  </script>
+</body>
+
+</html>
