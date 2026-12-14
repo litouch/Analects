@@ -25,8 +25,8 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <link rel="canonical" href="https://www.lunyu.xyz/">
-  <link rel="icon" href="/favicon-v2.ico" sizes="48x48">
-  <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+  <link rel="icon" href="/favicon-v3.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="/favicon-v3-192.png" sizes="192x192">
   <link rel="apple-touch-icon" href="/logo.png">
   <script type="application/ld+json">
   {
@@ -149,6 +149,56 @@
     grid-column: 1 / -1;
   }
 }
+
+  /* ===== 集成部分 1/2: CSS. 复制到 index.html 的 <style> 里 ===== */
+  .hero-title { font-family:"Noto Serif SC","Songti SC","STSong",serif; font-weight:900; cursor:pointer; }
+
+  /* 五个字依次落下, 带一点墨晕 */
+  .hero-title span {
+    display:inline-block;
+    transition:color .2s, transform .25s;
+    animation:ink-drop .8s cubic-bezier(.2,.9,.3,1.25) backwards;
+    animation-delay:calc(var(--i) * .13s + .1s);
+  }
+  .hero-title span:nth-child(odd)  { --r:-7deg; }
+  .hero-title span:nth-child(even) { --r:6deg; }
+  @keyframes ink-drop {
+    from { opacity:0; filter:blur(8px); transform:translateY(-.9em) rotate(var(--r)) scale(1.2); }
+    to   { opacity:1; filter:blur(0);   transform:none; }
+  }
+  .hero-title span:hover { color:#c0392b; transform:translateY(-.06em) rotate(-3deg); }
+
+  /* 最后盖上朱红印章. 用伪元素生成, 不会混进 h1 的文字里 */
+  .hero-title::after {
+    content:"子";
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.3em; height:1.3em; margin-left:.3em; vertical-align:.45em;
+    font-size:.34em; font-weight:900; line-height:1; letter-spacing:0;
+    color:#fff; background:#c0392b; border-radius:3px;
+    transform:rotate(-6deg);
+    animation:seal-stamp .45s ease-out 1.05s backwards;
+  }
+  @keyframes seal-stamp {
+    from { opacity:0; transform:scale(1.9) rotate(-16deg); }
+    to   { opacity:1; transform:scale(1) rotate(-6deg); }
+  }
+
+  /* 点击标题重播 */
+  .hero-title.replay span, .hero-title.replay::after { animation:none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-title span, .hero-title::after { animation:none; }
+  }
+
+  /* ===== 标题区收紧: 字号缩小, 顶部留白减少 ===== */
+.hero { padding: 20px 10px 8px; }
+.hero h1 { font-size: clamp(34px, 3.6vw, 48px); }
+
+@media (max-width: 520px) {
+  .hero { padding: 16px 6px 6px; }
+  .hero h1 { font-size: clamp(30px, 8vw, 40px); }
+}
+
 </style>
 </head>
 
@@ -177,8 +227,8 @@
   <div id="header-sentinel" aria-hidden="true"></div>
 <div class="wrap">
         <section class="hero" aria-label="首页导览">
-      <h1>一起学论语</h1>
-      <p class="subtitle">原文、翻译与英译对照阅读，逐条理解并记录你的《论语》学习笔记。</p>
+  <h1 class="hero-title" id="heroTitle"><span style="--i:0">一</span><span style="--i:1">起</span><span style="--i:2">学</span><span style="--i:3">论</span><span style="--i:4">语</span></h1>
+  <p class="subtitle">原文、翻译与英译对照阅读，逐条理解并记录你的《论语》学习笔记。</p>
 
       <div class="intro">
         <p>本站提供《论语》原文、杨伯峻白话本与 James Legge 英译本的对照阅读，支持按篇目、人物、主题与成语检索论语条目。</p>
@@ -301,6 +351,15 @@
   <div id="analects-global-widget-container"></div>
 
   <script type="module" src="/v2/analects.js"></script>
+  <script>
+  (function () {
+    var t = document.getElementById('heroTitle');
+    if (!t) return;
+    t.addEventListener('click', function () {
+      t.classList.add('replay'); void t.offsetWidth; t.classList.remove('replay');
+    });
+  })();
+</script>
   <script type="module">
     (async () => {
       try {
