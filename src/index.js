@@ -746,12 +746,12 @@ renderGlobalHeader() {
             } else if (this.sessionInitialized && !this.currentUser) {
                 rightEl.innerHTML = `
                   <div class="user-avatar-container logged-out-menu">
-                    <a class="header-login-btn desktop-only" href="/login.html">登录 / 注册</a>
+                    <a class="header-login-btn desktop-only" href="#login" data-auth="login">登录 / 注册</a>
                     <button class="user-menu-button mobile-only logged-out-menu-button" title="菜单">
                       <i data-lucide="menu" class="menu-icon"></i>
                     </button>
                     <div class="user-dropdown-menu">
-                      <a href="/login.html" class="dropdown-item"><i data-lucide="log-in"></i><span>登录 / 注册</span></a>
+                      <a href="#login" data-auth="login" class="dropdown-item"><i data-lucide="log-in"></i><span>登录 / 注册</span></a>
                       <div class="dropdown-nav" data-mobile-nav style="display:none"></div>
                     </div>
                   </div>
